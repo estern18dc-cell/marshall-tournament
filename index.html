@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Marshall Tournament</title>
+<meta name="claude:search" content="Live scoreboard for a two-team lawn games tournament: kubb, cornhole, pickleball, spikeball, Wavelength, a mind game and capture the flag as the finale worth the most. People tap plus or minus to enter scores and call each game; the totals fly on a red flag and a blue flag over a field. Also a team vs team score tracker, field day or games day scorekeeper.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a14);--ink:light-dark(#14231a,#eef5ee);--dim:light-dark(#4c5e52,#a9baad);--line:light-dark(#cfdacf,#2c3d32);
+--a:#c22f1e;--b:#1f4f9f;--field:light-dark(#3f8a3c,#1d4a2a);--sun:#ffd23f;--slab:"Alfa Slab One",Rockwell,"Roboto Slab",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--slab);font-weight:400;line-height:1.05;margin:0}p{margin:0}
+.wrap{max-width:1040px;margin:auto;padding-inline:16px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:8px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}button:disabled{cursor:default;opacity:.45}
+.plain{background:none;border:2px solid currentColor;padding:0 16px;font-weight:700}
+.view .ctl{display:none!important}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#hero{position:relative;overflow:hidden;background:linear-gradient(light-dark(#8fd0ee,#0b1b33),light-dark(#e2f4f7,#28476a) 62%);color:light-dark(#14231a,#fff)}
+#scene{position:absolute;inset:auto 0 0;width:100%;height:58%}
+#hero .wrap{position:relative;padding-top:24px;text-align:center}
+#hero h1{font-size:clamp(30px,7.5vw,52px)}
+#state{font-weight:600;margin-top:8px}
+#flags{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,3vw,40px);margin-top:20px}
+.flag{position:relative;height:clamp(250px,46vw,400px);color:#fff}
+.flag svg{position:absolute;top:8px;left:0;width:100%;height:68%}
+.flag.b svg{transform:scaleX(-1)}
+.flag::before{content:"";position:absolute;top:0;bottom:0;left:0;width:9px;border-radius:9px 9px 0 0;background:linear-gradient(90deg,#f4e3bd,#8a6334);z-index:1}
+.flag.b::before{left:auto;right:0}
+.flag div{position:absolute;top:8px;left:12px;right:12px;height:66%;display:grid;align-content:center}
+.flag span{font-weight:700;font-size:clamp(17px,3.2vw,26px);line-height:1.15;overflow-wrap:anywhere}
+.flag b{font:400 clamp(72px,18vw,150px)/1 var(--slab)}
+#word{position:relative;background:#14231a;color:#fff;text-align:center;padding:14px 16px;font-size:18px;font-weight:700}
+.board #hero{min-height:calc(100vh - 56px);display:grid;align-content:center}.board main,.board footer{display:none}
+.board .flag{height:58vh}.board .flag b{font-size:min(28vh,20vw)}.board #hero .wrap{width:100%;max-width:1400px}
+</style>
+<header id="hero">
+<svg id="scene" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 150C150 70 260 130 380 90S640 40 790 100s250-20 410 40v260H0z" fill="light-dark(#9cc3dc,#2b4a70)"/>
+<path d="M0 200c200-70 330 10 520-30s400-40 680 30v200H0z" fill="light-dark(#6fa3bd,#21405c)"/>
+<path d="M0 250c260-60 460 0 700-20s360-10 500 20v150H0z" fill="light-dark(#5f9f63,#1f4a37)"/>
+<g fill="light-dark(#3c7a45,#173a2b)"><circle cx="170" cy="225" r="34"/><circle cx="215" cy="232" r="26"/><circle cx="960" cy="222" r="38"/><circle cx="1012" cy="232" r="28"/><circle cx="905" cy="236" r="22"/></g>
+<path d="M0 300c300-60 800-60 1200 0v100H0z" fill="var(--field)"/>
+<path d="M600 262V400" stroke="#fff" stroke-width="7" stroke-dasharray="26 14" opacity=".75"/>
+<g transform="translate(540 270)"><ellipse cx="22" cy="92" rx="34" ry="7" fill="#0003"/><path d="M6 18h32v72H6z" fill="#e8b765"/><path d="M27 18h11v72H27z" fill="#b98440"/><path d="M4 18V2l9 8 9-10 9 10 9-8v16z" fill="#ffd23f"/></g>
+<g transform="translate(636 292)"><path d="M0 60 62 10l34 14-46 50z" fill="#e8b765"/><path d="M0 60v10l50 14V74zM50 74l46-50v12L50 84z" fill="#b98440"/><ellipse cx="60" cy="29" rx="11" ry="6" fill="#4a3017"/><path d="m24 54 14-6 10 7-13 7z" fill="#c22f1e"/></g>
+</svg>
+<div class="wrap"><h1>The Marshall Tournament</h1><p id="state" role="status">Connecting to the scoreboard…</p>
+<div id="flags">
+<div class="flag a"><svg viewBox="0 0 400 270" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8C90-12 160 34 250 18s110-10 146-4l-30 118 30 118c-60 12-90-8-150 4S90 236 4 256z" fill="#c22f1e"/><path d="M130 14c50 10 80 12 120 4v236c-50 8-80 0-120-6z" fill="#0002"/></svg><div><span id="na">Red</span><b id="ta">0</b></div></div>
+<div class="flag b"><svg viewBox="0 0 400 270" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8C90-12 160 34 250 18s110-10 146-4l-30 118 30 118c-60 12-90-8-150 4S90 236 4 256z" fill="#1f4f9f"/><path d="M130 14c50 10 80 12 120 4v236c-50 8-80 0-120-6z" fill="#0002"/></svg><div><span id="nb">Blue</span><b id="tb">0</b></div></div>
+</div></div></header>
+<p id="word" aria-live="polite">&nbsp;</p>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:28px 6px}.bar h2{font-size:32px;flex:1 1 200px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px 32px;align-items:center;padding-block:24px;border-bottom:2px solid var(--line)}
+.game header{display:grid;grid-template-columns:64px 1fr;gap:4px 14px;align-items:center}
+.game header svg{width:64px;height:64px;grid-row:span 2}
+.game h3{font-size:25px}.game .worth{font-weight:700}.game .how{grid-column:1/-1;color:var(--dim);max-width:60ch}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pad{border-radius:12px;color:#fff;padding:10px;text-align:center;display:grid;gap:6px;transition:opacity .2s}
+.pad.a{background:var(--a)}.pad.b{background:var(--b)}
+.pad span{font-weight:700;overflow-wrap:anywhere}.pad output{font:400 58px/1 var(--slab)}
+.pad div{display:grid;grid-template-columns:52px 1fr;gap:8px}
+.pad button{font-size:28px;font-weight:700;line-height:1;min-height:60px;background:#fff;color:#14231a}.pad .minus{background:#0004;color:#fff}
+.lose .pad.L{opacity:.45}
+.game .call{grid-column:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.call button{background:var(--ink);color:var(--bg);padding:0 20px;font-weight:700}.call p{font-weight:700;flex:1 1 150px}
+.finale{background:var(--field);color:#fff;border:0;padding-block:36px}.finale .game{border:0;padding-block:0}
+.finale .game h3{font-size:clamp(32px,7vw,48px)}.finale .how{color:#fff}.finale .call button{background:var(--sun);color:#14231a}
+.finale header{grid-template-columns:88px 1fr}.finale header svg{width:88px;height:88px}.finale .worth{font-size:19px}
+@media(max-width:700px){.game{grid-template-columns:minmax(0,1fr)}.game .call{grid-column:1}}
+</style>
+<main>
+<div class="wrap"><div class="bar"><h2>Enter scores</h2><button class="plain ctl" id="undo" disabled>Undo</button></div><div id="games"></div></div>
+<div class="finale"><div class="wrap" id="finale"></div></div>
+
+<style>
+#setup{padding-block:28px 48px}#setup summary{font:400 26px/1.2 var(--slab);cursor:pointer;min-height:44px}
+#setup label{display:grid;gap:4px;font-weight:600}#setup input{min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:12px 20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:10px;align-items:end;padding-block:8px}.row .plain{padding:0 6px}
+#reset{margin-top:24px}
+</style>
+<section class="wrap ctl" id="setup"><details><summary>Teams, points and games</summary>
+<div class="two"><label>Left team<input id="ia" maxlength="24" autocomplete="off"></label><label>Right team<input id="ib" maxlength="24" autocomplete="off"></label></div>
+<div id="rows"></div>
+<form class="row" id="add"><label>Add a game<input id="newname" maxlength="40" required autocomplete="off"></label><label>Points<input id="newpts" type="number" min="1" max="99" value="2" required></label><button class="plain">Add</button></form>
+<button class="plain" id="reset">Reset all scores</button></details></section>
+</main>
+<footer class="wrap" style="padding-block:0 32px"><a href="#board" style="color:inherit;font-weight:700">Big-screen scoreboard</a></footer>
+
+<script>
+/* LIVE SCORES ON GITHUB PAGES: paste a Firebase Realtime Database URL here, e.g.
+   "https://your-project-default-rtdb.firebaseio.com". Blank = scores stay on one device. */
+const FIREBASE_URL = "";
+</script>
+<script>
+{
+const $=i=>document.getElementById(i), clean=o=>JSON.parse(JSON.stringify(o));
+// Games, in play order. pts = tournament points for winning. The finale is always last.
+const GAMES={
+ kubb:{name:"Kubb",pts:2,order:1,how:"Knock down their kubbs, then the king. Topple the king early and you lose. Count games won, first to 2."},
+ cornhole:{name:"Cornhole",pts:2,order:2,how:"3 for in the hole, 1 for on the board, opposing points cancel. First to 21."},
+ pickleball:{name:"Pickleball",pts:2,order:3,how:"Doubles, underhand serve, stay out of the kitchen on volleys. First to 11, win by 2."},
+ spikeball:{name:"Spikeball",pts:2,order:4,how:"Two on two, up to three touches, then back off the net. First to 21, win by 2."},
+ wavelength:{name:"Wavelength",pts:2,order:5,how:"One clue, one dial. Score 4, 3 or 2 by how close your team lands; the other team can steal 1. First to 10."},
+ mind:{name:"Mind game: two-thirds",pts:2,order:6,how:"Everyone secretly writes a number from 0 to 100. Closest to two-thirds of the average wins the round for their team. First to 3."},
+ ctf:{name:"Capture the flag",pts:7,order:999,how:"Grab their flag and get it back to your side without being tagged. Count captures, first to 3."}
+};
+const ICON={
+ kubb:'<path d="M8 26h12v30H8zM44 26h12v30H44z" fill="#e8b765"/><path d="M16 26h4v30h-4zM52 26h4v30h-4z" fill="#b98440"/><path d="M24 18h16v38H24z" fill="#e8b765"/><path d="M35 18h5v38h-5z" fill="#b98440"/><path d="M23 18V7l5 5 4-7 4 7 5-5v11z" fill="#ffd23f"/>',
+ cornhole:'<path d="M14 58 22 8h20l8 50z" fill="#e8b765"/><path d="M42 8l8 50h-7L37 8z" fill="#b98440"/><ellipse cx="32" cy="19" rx="7" ry="5" fill="#4a3017"/><path d="m22 38 12-4 5 9-12 5z" fill="#c22f1e"/>',
+ wavelength:'<path d="M4 48a28 28 0 0 1 56 0z" fill="#17858f"/><path d="M32 48 26 21a28 28 0 0 1 12 0z" fill="#ffd23f"/><path d="M32 48 17 25a28 28 0 0 1 9-4zM32 48l15-23a28 28 0 0 0-9-4z" fill="#f08a3c"/><path d="M32 48 43 24" stroke="#c22f1e" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="48" r="6" fill="#c22f1e"/>',
+ pickleball:'<path d="M14 8c10-8 28-2 30 12 1 9-5 15-10 19l-8-2-9-8C10 24 6 15 14 8z" fill="#17858f"/><path d="m24 34 10 5-1 5 8 14-8 4-8-15-5-4z" fill="#b98440"/><circle cx="50" cy="42" r="10" fill="#ffd23f"/><g fill="#14231a"><circle cx="47" cy="39" r="1.6"/><circle cx="53" cy="39" r="1.6"/><circle cx="50" cy="44" r="1.6"/><circle cx="45" cy="45" r="1.6"/><circle cx="55" cy="45" r="1.6"/></g>',
+ spikeball:'<path d="M10 42 5 60M54 42l5 18M22 47l-2 14M42 47l2 14" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="40" rx="27" ry="10" fill="#fff" stroke="var(--ink)" stroke-width="5"/><path d="M18 34v12M27 31v18M37 31v18M46 34v12M8 40h48" stroke="#4c5e52" stroke-width="1.5"/><circle cx="36" cy="13" r="9" fill="#ffd23f"/><path d="M43 7a9 9 0 0 1-13 13 11 11 0 0 0 13-13z" fill="#0002"/>',
+ mind:'<path d="M14 58V44C2 26 14 6 33 6c17 0 25 13 23 25l5 9-6 2v9H42v7z" fill="#7b4fa3"/><path d="M42 51h13v-9l6-2-5-9c1-8-2-16-10-21 5 14 2 30-4 41z" fill="#0002"/><text x="31" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Figtree,sans-serif">⅔</text>',
+ ctf:'<path d="M12 4h5v56h-5z" fill="#f4e3bd"/><path d="M17 7c14-6 22 7 38 0l-6 13 6 14c-16 6-24-7-38 0z" fill="#ffd23f"/><path d="M31 6c5 2 9 4 14 4v26c-5 0-9-2-14-4z" fill="#0002"/>',
+ other:'<circle cx="32" cy="32" r="25" fill="#ffd23f"/><path d="M50 14a25 25 0 0 1-36 36 30 30 0 0 0 36-36z" fill="#0002"/><path d="m32 17 4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z" fill="#14231a"/>'};
+let docs={}, server={}, pending={}, busy={}, hist=[], ready=false, store=null, mode="", built="";
+
+const num=v=>Number.isFinite(+v)?+v:0, fmt=n=>Number.isInteger(n)?n:n.toFixed(1);
+const team=()=>({a:String(docs.teams?.a||"Red"),b:String(docs.teams?.b||"Blue")});
+const game=id=>({a:0,b:0,done:false,order:500,how:"",...GAMES[id],...docs[id]});
+const list=()=>[...new Set([...Object.keys(GAMES),...Object.keys(docs)])].filter(i=>i!=="teams"&&!game(i).gone&&game(i).name)
+  .sort((x,y)=>(x==="ctf")-(y==="ctf")||num(game(x).order)-num(game(y).order)||(x<y?-1:1));
+function tally(){let a=0,b=0,left=0,n=0;for(const i of list()){const g=game(i),p=num(g.pts),x=num(g.a),y=num(g.b);
+  if(!g.done){left+=p;n++}else if(x>y)a+=p;else if(y>x)b+=p;else{a+=p/2;b+=p/2}}return{a,b,left,n}}
+
+/* ---- saving: one write at a time per document, only the changed fields ---- */
+function save(id,patch,undoable=true){
+  if(!ready)return;
+  const base=id==="teams"?team():{...game(id)};
+  if(undoable){const old={};for(const k in patch)old[k]=base[k]??(k==="gone"?false:null);hist.push([id,old]);if(hist.length>60)hist.shift()}
+  docs[id]=clean({...base,...patch});pending[id]={...pending[id],...patch};draw();flush(id);
+}
+async function flush(id){
+  if(busy[id])return;busy[id]=true;
+  try{while(pending[id]){const p=pending[id];delete pending[id];await store.write(id,clean(p),docs[id],!!server[id]);server[id]={...docs[id]}}
+    if(mode)say(mode)}
+  catch(e){delete pending[id];if(server[id])docs[id]={...server[id]};else delete docs[id];
+    if(e?.code==="invalid_argument"){document.body.classList.add("view");say("View only. Ask the organizer for editing access.")}
+    else say("That score didn't save. Check your signal and tap again.");draw()}
+  busy[id]=false;
+}
+function receive(all){ // whole collection from the server
+  server=all;const next={...all};
+  for(const id in docs)if(busy[id]||pending[id])next[id]=docs[id];
+  docs=next;draw();
+}
+const say=t=>$("state").textContent=t;
+function open(text){mode=text;ready=true;say(text);draw()}
+
+/* ---- three places scores can live ---- */
+function firebase(url){
+  const root=url.replace(/\/+$/,"")+"/marshall";let all={};
+  const es=new EventSource(root+".json");
+  const apply=(e,merge)=>{const{path,data}=JSON.parse(e.data),k=path.split("/").filter(Boolean);
+    const o={root:clean(all)};let at=o,key="root";
+    for(const s of k){if(!at[key]||typeof at[key]!=="object")at[key]={};at=at[key];key=s}
+    if(merge)at[key]={...at[key],...data};else if(data===null)delete at[key];else at[key]=data;
+    all=o.root||{};receive(clean(all));open("Live. Scores update on every phone.")};
+  es.addEventListener("put",e=>apply(e,false));es.addEventListener("patch",e=>apply(e,true));
+  es.onerror=()=>say("Reconnecting. Scores may be out of date.");
+  return{async write(id,p,full,exists){const r=await fetch(`${root}/${id}.json`,{method:"PATCH",body:JSON.stringify(exists?p:full)});if(!r.ok)throw Error(r.status)}};
+}
+function local(){
+  const K="marshall-tournament";let all={};try{all=JSON.parse(localStorage.getItem(K))||{}}catch{}
+  addEventListener("storage",e=>{if(e.key===K)try{receive(JSON.parse(e.newValue)||{})}catch{}});
+  receive(all);open("Scores are saved on this device only.");
+  return{async write(){localStorage.setItem(K,JSON.stringify(docs))}};
+}
+function claudeDb(db){
+  const col=db.collection("tournament"),t=setTimeout(()=>say("Can't reach the scoreboard yet. Still trying."),10000);
+  col.onSnapshot(s=>{const all={};for(const d of s.docs)all[d.id]=clean(d.data());
+    if(s.metadata.fromCache&&!ready){docs=all;draw();return}
+    receive(all);if(!s.metadata.fromCache){clearTimeout(t);if(!ready)open("Live. Scores update on every phone.")}},
+    ()=>{clearTimeout(t);ready=false;say("Lost the live scoreboard. Reopen the page to reconnect.");draw()});
+  return{write:(id,p,full,exists)=>exists?col.doc(id).update(p):col.doc(id).set(full)};
+}
+async function start(){
+  if(FIREBASE_URL){store=firebase(FIREBASE_URL);return}
+  if(window.claude?.use){
+    claude.use("user").then(u=>u?.can("data.write")).then(w=>{if(w===false)document.body.classList.add("view")}).catch(()=>{});
+    const db=await claude.use("db");if(db){store=claudeDb(db);return}
+    document.body.classList.add("view");say("Sign in to Claude to see the live scores.");return;
+  }
+  store=local();
+}
+
+/* ---- drawing ---- */
+const pad=(id,s)=>`<div class="pad ${s}" data-s="${s}"><span class="n${s}"></span><output></output><div class="ctl"><button class="minus" data-act="-1" data-g="${id}" data-t="${s}">−</button><button data-act="1" data-g="${id}" data-t="${s}">+</button></div></div>`;
+const card=id=>`<article class="game" id="g-${id}"><header><svg viewBox="0 0 64 64" aria-hidden="true">${Object.hasOwn(ICON,id)?ICON[id]:ICON.other}</svg><h3></h3><p class="worth"></p><p class="how"></p></header><div class="pads">${pad(id,"a")}${pad(id,"b")}</div><div class="call"><p></p><button class="ctl" data-act="call" data-g="${id}"></button></div></article>`;
+const row=id=>`<div class="row"><label><span></span><input id="n-${id}" data-f="name" data-g="${id}" maxlength="40" autocomplete="off"></label><label>Points<input id="p-${id}" data-f="pts" data-g="${id}" type="number" min="1" max="99"></label><button class="plain" data-act="gone" data-g="${id}">Remove</button></div>`;
+const val=(e,v)=>{if(e&&e!==document.activeElement&&e.value!==String(v))e.value=v};
+function draw(){
+  const ids=list().filter(i=>/^[\w-]+$/.test(i)),t=team(),s=tally(),key=ids.join();
+  if(key!==built){built=key;$("games").innerHTML=ids.filter(i=>i!=="ctf").map(card).join("");$("finale").innerHTML=ids.includes("ctf")?card("ctf"):"";
+    $("finale").parentElement.hidden=!ids.includes("ctf");$("rows").innerHTML=ids.map(row).join("")}
+  $("na").textContent=t.a;$("nb").textContent=t.b;$("ta").textContent=fmt(s.a);$("tb").textContent=fmt(s.b);val($("ia"),t.a);val($("ib"),t.b);
+  const lead=s.a===s.b?null:s.a>s.b?t.a:t.b,d=Math.abs(s.a-s.b),games=s.n===1?"1 game":s.n+" games";
+  $("word").textContent=!s.n?(lead?`${lead} wins the Marshall Tournament`:"It ends all square"):lead&&d>s.left?`${lead} can't be caught. ${games} left for pride`:
+    `${lead?`${lead} leads by ${fmt(d)}`:"All square"}. ${games} left, ${fmt(s.left)} points to win`;
+  for(const id of ids){const g=game(id),el=$("g-"+id),q=x=>el.querySelector(x),a=num(g.a),b=num(g.b),w=a===b?null:a>b?"a":"b";
+    q("h3").textContent=g.name;q(".how").textContent=g.how||"";q(".worth").textContent=(id==="ctf"?"The finale. ":"")+`Worth ${fmt(num(g.pts))} point${num(g.pts)===1?"":"s"}`;
+    el.classList.toggle("lose",!!g.done&&!!w);
+    for(const k of"ab"){const p=q(".pad."+k);p.classList.toggle("L",!!w&&w!==k);p.querySelector("span").textContent=t[k];p.querySelector("output").textContent=num(g[k]);
+      for(const x of p.querySelectorAll("button")){x.disabled=!ready||!!g.done||(x.dataset.act==="-1"&&num(g[k])<=0);x.setAttribute("aria-label",`${x.dataset.act==="1"?"Add one to":"Take one from"} ${t[k]}, ${g.name}`)}}
+    q(".call p").textContent=g.done?(w?`${t[w]} won ${fmt(num(g.pts))} points`:`Tied, ${fmt(num(g.pts)/2)} points each`):"";
+    const c=q(".call button");c.textContent=g.done?"Reopen":a+b===0?"Call the game":a===b?"Call it a tie":`Call it for ${t[w]}`;c.disabled=!ready||(!g.done&&a+b===0);
+    val($("n-"+id),g.name);val($("p-"+id),g.pts);$("n-"+id).previousElementSibling.textContent=id==="ctf"?"Finale":"Game"}
+  $("undo").disabled=!ready||!hist.length;
+}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||!ready)return;const id=b.dataset.g,g=game(id),k=b.dataset.act;
+  if(k==="call")save(id,{done:!g.done});else if(k==="gone")save(id,{gone:true});
+  else save(id,{[b.dataset.t]:Math.max(0,num(g[b.dataset.t])+ +k)})});
+$("rows").addEventListener("change",e=>{const{f,g}=e.target.dataset;if(!f)return;let v=e.target.value.trim();
+  if(f==="pts")v=Math.min(99,Math.max(1,Math.round(num(v))));if(!v){e.target.value=game(g).name;return}e.target.value=v;save(g,{[f]:v})});
+for(const k of"ab")$("i"+k).addEventListener("change",e=>{const v=e.target.value.trim();v?save("teams",{[k]:v}):e.target.value=team()[k]});
+$("add").addEventListener("submit",e=>{e.preventDefault();const name=$("newname").value.trim();if(!name||!ready)return;
+  const id="g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  save(id,{name,pts:Math.min(99,Math.max(1,Math.round(num($("newpts").value)))),how:"",a:0,b:0,done:false,gone:false,order:Math.min(998,Math.max(...list().filter(i=>i!=="ctf").map(i=>num(game(i).order)),0)+1)},false);
+  hist.push([id,{gone:true}]);draw();e.target.reset()});
+$("undo").addEventListener("click",()=>{const h=hist.pop();if(h)save(h[0],h[1],false)});
+let arm=0;$("reset").addEventListener("click",e=>{if(!arm){e.target.textContent="Tap again to zero every score";arm=setTimeout(()=>{arm=0;e.target.textContent="Reset all scores"},4000);return}
+  clearTimeout(arm);arm=0;e.target.textContent="Reset all scores";for(const id of list())save(id,{a:0,b:0,done:false})});
+const view=()=>document.body.classList.toggle("board",location.hash==="#board");addEventListener("hashchange",view);view();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash==="#board")location.hash="scores"});
+$("hero").addEventListener("click",()=>{if(location.hash==="#board")location.hash="scores"});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({n:$("newname").value,p:$("newpts").value,o:document.querySelector("details").open}));
+const back=d=>{if(d?.o){document.querySelector("details").open=true;$("newname").value=d.n||"";$("newpts").value=d.p||2}};hot?.ready?hot.ready(back):back(hot?.data);
+draw();start().catch(()=>say("Couldn't open the scoreboard. Reload to try again."));
+}
+</script>
+</body></html>
